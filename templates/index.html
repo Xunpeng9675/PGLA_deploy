@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红外与可见光图像融合演示系统 - PGLA-Fusion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>PGLA-Fusion 图像融合演示系统</h1>
+        <p>基于渐进式Ghost与局部注意力的红外与可见光图像融合算法</p>
+
+        <div class="upload-section">
+            <div class="upload-pair">
+                <div class="upload-item">
+                    <label for="visibleUpload">可见光图像:</label>
+                    <input type="file" id="visibleUpload" accept="image/*" class="file-input">
+                </div>
+                <div class="upload-item">
+                    <label for="infraredUpload">红外图像:</label>
+                    <input type="file" id="infraredUpload" accept="image/*" class="file-input">
+                </div>
+            </div>
+            <button onclick="predict()" class="predict-btn">开始融合</button>
+        </div>
+
+        <div class="results">
+            <div class="image-container">
+                <div class="image-box">
+                    <h3>可见光图像</h3>
+                    <img id="visibleImage" src="" alt="可见光图像">
+                </div>
+                <div class="image-box">
+                    <h3>红外图像</h3>
+                    <img id="infraredImage" src="" alt="红外图像">
+                </div>
+                <div class="image-box">
+                    <h3>融合结果</h3>
+                    <img id="resultImage" src="" alt="融合结果">
+                </div>
+            </div>
+
+            <div class="info">
+                <p id="inferenceTime"></p>
+                <p id="errorMessage" class="error"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
